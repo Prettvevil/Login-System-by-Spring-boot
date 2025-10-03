@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/login.css}" href="/css/login.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="brand">Demo</div>
+        <h1>Create your account</h1>
+        <p class="subtitle">It’s fast and free</p>
+
+        <div class="alert" th:if="${error}" th:text="${error}">Error</div>
+
+        <form th:action="@{/register}" method="post" class="form">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="Choose a username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Create a password" minlength="6" required>
+            </div>
+            <button type="submit" class="btn">Create account</button>
+        </form>
+
+        <div class="footer">Already have an account? <a href="/login" style="color: var(--text); text-decoration: underline;">Sign in</a></div>
+    </div>
+    
+</div>
+</body>
+</html>
+
+

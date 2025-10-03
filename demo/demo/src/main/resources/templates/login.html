@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/login.css}" href="/css/login.css">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="brand">Demo</div>
+        <h1>Welcome back</h1>
+        <p class="subtitle">Please sign in to continue</p>
+
+        <div class="alert" th:if="${param.error}">
+            Invalid username or password.
+        </div>
+        <div class="alert success" th:if="${param.registered}">
+            Registration successful. You can sign in now.
+        </div>
+        <div class="alert success" th:if="${param.logout}">
+            You have been logged out.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="form">
+            <div class="field">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="Enter your username" required autofocus>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn">Sign in</button>
+        </form>
+
+        <div class="footer">
+            <span>Don't have an account? <a href="/register" style="color: var(--text); text-decoration: underline;">Create one</a></span>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+
